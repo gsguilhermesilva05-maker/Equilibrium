@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+data/
+node_modules/
+dist/
+.backup/
+npm-debug.log*
+*.log
+*.tmp
+*.temp
+*.swp
+*~

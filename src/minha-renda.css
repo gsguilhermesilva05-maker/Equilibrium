@@ -1,0 +1,45 @@
+.renda-mes-panel{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.renda-mes-panel label,.renda-campo{display:grid;gap:7px;color:var(--texto);font-size:11px;font-weight:600}
+.renda-mes-panel input,.renda-input,.renda-panel select,.renda-integracao select{min-width:0;height:39px;border:1px solid #e1e6e1;border-radius:7px;padding:0 10px;background:#fff;color:#37443a;font:inherit}
+.renda-controles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:640px}
+.renda-campo{min-width:0}
+.renda-total-linha{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--borda);margin-top:18px;padding-top:15px;color:var(--texto-suave);font-size:11px}
+.renda-total-linha strong{font-size:18px;color:var(--verde)}
+.renda-modalidades{display:grid;gap:10px}
+.renda-modalidade{display:grid;grid-template-columns:minmax(125px,1.4fr) minmax(120px,1fr) minmax(120px,1fr) minmax(100px,.8fr);gap:12px;align-items:end;padding:13px;border:1px solid var(--borda);border-radius:9px;background:var(--superficie)}
+.renda-modalidade-titulo{display:grid;gap:5px;align-self:center;color:var(--texto)}
+.renda-modalidade-titulo small,.renda-extra-valor small{color:var(--texto-suave);font-size:10px}
+.renda-modalidade-total{justify-self:end;align-self:center;color:var(--texto);font-size:13px}
+.renda-modalidade.personalizada{grid-template-columns:minmax(150px,1.4fr) minmax(120px,1fr) minmax(120px,1fr) minmax(100px,.9fr) auto}
+.renda-extra-valor{display:grid;gap:4px;justify-self:end;text-align:right;color:var(--texto)}
+.renda-resumo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.renda-resumo-grid article{display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid var(--borda);border-radius:9px;background:var(--superficie)}
+.renda-resumo-grid span{color:var(--texto-suave);font-size:10px}
+.renda-resumo-grid strong{color:var(--texto);font-size:15px}
+.renda-resumo-grid .renda-total-mensal{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:var(--verde-claro);border-color:transparent}
+.renda-resumo-grid .renda-total-mensal strong{color:var(--verde);font-size:21px}
+.renda-integracao>label{display:grid;gap:8px;color:var(--texto);font-size:12px;font-weight:600}
+.renda-integracao>label small,.renda-integracao>p{color:var(--texto-suave);font-size:10px;line-height:1.6}
+.renda-integracao>p{margin:13px 0 0}
+.renda-modo-panel>label{display:grid;gap:8px;color:var(--texto);font-size:11px;font-weight:600}
+.renda-modo-panel select{width:min(100%,440px)}
+.renda-dia-estimado{display:grid;justify-items:center;gap:5px;margin-top:18px;padding:20px 14px;border-radius:10px;background:var(--verde-claro);text-align:center}
+.renda-dia-estimado span,.renda-dia-estimado small{color:var(--texto-suave);font-size:11px}
+.renda-dia-estimado strong{color:var(--verde);font-size:30px;letter-spacing:-.6px}
+.renda-calendario-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:12px}
+.renda-calendario-grid article{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--borda);border-radius:9px;background:var(--superficie)}
+.renda-calendario-grid span{color:var(--texto-suave);font-size:10px}
+.renda-calendario-grid strong{color:var(--texto);font-size:15px}
+.renda-nota-calendario{margin:12px 0 0;color:var(--texto-suave);font-size:10px;line-height:1.5}
+@media(max-width:760px){.renda-modalidade,.renda-modalidade.personalizada{grid-template-columns:repeat(2,minmax(0,1fr))}.renda-modalidade-titulo,.renda-extra-valor{justify-self:start}.renda-modalidade-total{justify-self:end}.renda-modalidade.personalizada .texto-botao{grid-column:1/-1;justify-self:start}}
+@media(max-width:480px){.renda-mes-panel{align-items:stretch;flex-direction:column}.renda-controles,.renda-resumo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.renda-calendario-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.renda-resumo-grid .renda-total-mensal{grid-column:1/-1}.renda-modalidade,.renda-modalidade.personalizada{gap:9px;padding:10px}.renda-dia-estimado strong{font-size:26px}}
+:root[data-tema="escuro"] .renda-mes-panel input,:root[data-tema="escuro"] .renda-input,:root[data-tema="escuro"] .renda-panel select,:root[data-tema="escuro"] .renda-integracao select,:root[data-tema="escuro"] .renda-modo-panel select{background:var(--entrada);border-color:var(--linha);color:var(--texto)}
+.renda-simples-panel{max-width:620px;display:grid;gap:18px}
+.renda-simples-panel .renda-campo{gap:9px;font-size:13px}
+.renda-simples-panel .valor-input{max-width:360px}
+.renda-simples-panel .valor-input input{width:100%;min-width:0}
+.renda-simples-panel .renda-dia-estimado{margin-top:0;min-height:112px}
+.renda-simples-panel .renda-dia-estimado span{font-size:12px}
+.renda-simples-panel .renda-dia-estimado strong{font-size:34px}
+@media(max-width:480px){.renda-simples-panel .valor-input{max-width:none}.renda-simples-panel .renda-dia-estimado strong{font-size:29px}}
+:root[data-tema="escuro"] .renda-simples-panel .valor-input{background:var(--entrada);border-color:var(--linha);color:var(--texto)}

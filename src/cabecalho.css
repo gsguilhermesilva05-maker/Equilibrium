@@ -1,0 +1,64 @@
+/* Redesign restrito à marca da barra lateral e ao cabeçalho inicial. */
+.marca {
+  height: 122px;
+  justify-content: center;
+  gap: 5px;
+}
+.marca>span:last-child { line-height: 1.15; }
+
+.v2-boas-vindas {
+  min-height: 118px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+.v2-boas-vindas>div { display: grid; justify-items: start; gap: 4px; }
+.v2-boas-vindas h1 {
+  margin: 3px 0 1px;
+  font-size: 42px;
+  line-height: 1.08;
+  letter-spacing: -1.8px;
+  font-weight: 650;
+}
+.v2-boas-vindas p {
+  margin: 0;
+  color: var(--v2-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.v2-mes-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  color: var(--v2-muted);
+}
+.v2-mes-inicio select {
+  max-width: 100%;
+  border: 0;
+  padding: 2px 0;
+  appearance: none;
+  background: transparent;
+  color: var(--v2-muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-transform: capitalize;
+  transition: color .18s ease;
+}
+.v2-mes-inicio select:hover,.v2-mes-inicio select:focus-visible { color: var(--v2-green-dark); }
+.v2-mes-inicio select:focus-visible { outline: 2px solid var(--v2-green); outline-offset: 3px; border-radius: 4px; }
+.v2-mes-inicio>span { font-size: 13px; line-height: 1; pointer-events: none; }
+.v2-boas-vindas .v2-privacidade-olho { flex: none; }
+
+@media(max-width:760px) {
+  .marca { height: 122px; }
+  .v2-boas-vindas { min-height: 96px; gap: 12px; margin-bottom: 14px; }
+  .v2-boas-vindas h1 { font-size: 35px; letter-spacing: -1.2px; }
+  .v2-boas-vindas p { max-width: 240px; font-size: 15px; }
+  .v2-mes-inicio select { font-size: 11px; }
+  .v2-boas-vindas .v2-privacidade-olho { width: 40px; height: 40px; }
+}

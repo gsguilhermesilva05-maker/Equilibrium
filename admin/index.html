@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Administração — Equilibrium</title>
+  </head>
+  <body>
+    <main id="login-view" class="login-shell" hidden>
+      <section class="login-card" aria-labelledby="login-title">
+        <a class="admin-brand" href="/">Equilibrium <span>Admin</span></a>
+        <h1 id="login-title">Acesso administrativo</h1>
+        <p>Entre com as credenciais configuradas para este servidor.</p>
+        <form id="login-form"><label for="login-username">Usuário</label><input id="login-username" name="username" autocomplete="username" required maxlength="100" /><label for="login-password">Senha</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="200" /><p id="login-error" class="form-error" role="alert"></p><button class="button button-dark" type="submit">Entrar</button></form>
+        <p class="login-footnote">Não há cadastro público. A autenticação é validada pelo servidor.</p>
+      </section>
+    </main>
+    <div id="admin-app" class="admin-layout" hidden>
+      <aside class="sidebar"><a class="admin-brand" href="/">Equilibrium <span>Admin</span></a><div class="sidebar-caption">PAINEL ADMINISTRATIVO</div><nav id="admin-nav"><button class="nav-item active" data-section="overview">Visão geral</button><button class="nav-item" data-section="site">Controle do site</button><button class="nav-item" data-section="sections">Gerenciar seções</button><button class="nav-item" data-section="security">Acesso e segurança</button></nav><div class="sidebar-bottom"><span class="state-dot"></span><span id="sidebar-state">Conectando…</span></div></aside>
+      <main class="admin-main"><header class="admin-header"><div><p class="eyebrow">EQUILIBRIUM / ADMIN</p><h1 id="page-title">Visão geral</h1></div><div class="header-actions"><span id="admin-user" class="admin-user"></span><button id="logout-button" class="button button-quiet" type="button">Sair</button></div></header><div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <section class="admin-section active" data-view="overview"><p class="section-lead">Acessos agregados registrados pelo servidor.</p><div class="state-banner"><span class="state-dot"></span><span id="overview-state-text">Consultando estado…</span></div><div class="stat-grid"><article class="stat-card"><span>Acessos totais</span><strong id="views-total">—</strong><small>Visualizações registradas</small></article><article class="stat-card"><span>Acessos hoje</span><strong id="views-today">—</strong><small>Dia conforme o servidor</small></article></div></section>
+        <section class="admin-section" data-view="site"><p class="section-lead">O estado é persistido no servidor e aplicado antes de servir páginas e APIs públicas.</p><form id="site-form" class="content-card form-card"><label class="field-block" for="site-mode">Estado do site<select id="site-mode"><option value="normal">Normal</option><option value="lockdown">Lockdown</option><option value="maintenance">Manutenção</option></select></label><p class="info-note">Lockdown bloqueia páginas e APIs públicas no backend. O acesso administrativo permanece disponível.</p><button class="button button-dark" type="submit">Salvar estado</button></form></section>
+        <section class="admin-section" data-view="sections"><p class="section-lead">Estados persistidos no servidor para as seções públicas existentes.</p><div id="section-list" class="content-card"></div><p class="info-note">Os dados locais do navegador são preservados ao desativar ou colocar uma seção em desenvolvimento.</p></section>
+        <section class="admin-section" data-view="security"><p class="section-lead">Acesso administrativo protegido no servidor.</p><article class="content-card security-summary"><div><span>Usuário autenticado</span><strong id="security-admin-user">—</strong></div><div><span>Sessão expira em</span><strong id="security-session-expiry">—</strong></div><div><span>Proteções</span><strong>HttpOnly · SameSite · CSRF · limite de tentativas</strong></div></article><button id="security-logout" class="button button-light" type="button">Encerrar sessão</button><p class="info-note">A senha é armazenada em hash bcrypt e provisionada por variáveis de ambiente.</p></section>
+      </main>
+    </div><script type="module" src="/src/admin.js"></script>
+  </body>
+</html>
